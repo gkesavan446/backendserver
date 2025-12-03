@@ -33,11 +33,11 @@ const getAllTodo = async (req, res) => {
 
 const getTodoById = async (req, res) => {
     const { id } = req.params
-    console.log("id", id);
+    // console.log("id", id);
     try {
         try {
             const result = await Todo.findOne({ _id: id });
-            console.log("result", result);
+            // console.log("result", result);
             if (!result) {
                 return res.status(400).json({ message: "No posts found on this ID" });
             } else {
@@ -53,15 +53,16 @@ const getTodoById = async (req, res) => {
 
 const updateTodoById = async (req, res) => {
     const { id } = req.params
-    console.log("id", id);
+    // console.log("id", id);
     const body = req.body
+    // console.log("body", body)
     try {
+        if (Object.entries(body).length === 0) {
+            return res.status(400).json({ message: "All fields are required!" });
+        }
         try {
-            if (!body) {
-                return res.status(400).json({ message: "All fields are required!" });
-            }
             const result = await Todo.findByIdAndUpdate(id, body, { new: true, runValidators: true });
-            console.log("result", result);
+            // console.log("result", result);
             if (!result) {
                 return res.status(400).json({ message: "No posts found on this ID" });
             } else {
@@ -77,12 +78,12 @@ const updateTodoById = async (req, res) => {
 
 const deleteTodoById = async (req, res) => {
     const { id } = req.params
-    console.log("id", id);
+    // console.log("id", id);
 
     try {
         try {
             const result = await Todo.findByIdAndDelete(id);
-            console.log("result", result);
+            // console.log("result", result);
             if (!result) {
                 return res.status(400).json({ message: "No posts found on this ID" });
             } else {
